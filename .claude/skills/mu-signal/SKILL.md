@@ -5,7 +5,9 @@ description: MU (Micron) buy/hold/trim/exit decision support. Pulls live technic
 
 # MU signal — buy / hold / trim / exit
 
-Context: the user holds ~1/3 of their portfolio in MU and adjusts leverage on it.
+Context: the user holds ~1/3 of their net worth in MU and adjusts leverage on it —
+**read `position.md` at the start of every run** for current holdings (common shares +
+any levered sleeve such as MUU, the 2× daily ETF) and standing pre-commitments.
 The goal is not to predict the memory-cycle top (nobody can) — it is to (a) read the
 current technical/fundamental state mechanically, (b) detect **structural breaks** in
 the AI-memory bull case early, and (c) translate that into an exposure stance.
@@ -107,6 +109,10 @@ Output, in this order:
    above SMA50 or a fresh ADD/LEVER verdict — whipsaw losses are the insurance
    premium, not a reason to abandon the ladder. Confirmed structural breaks (Step 2)
    can jump rungs regardless of price. The snapshot prints all three dollar levels.
+
+   Using `position.md`, add a **dollar-action column**: what each rung means in
+   dollars/shares for the actual holdings (e.g. "L1 = sell all $X MUU + ~N shares
+   MU"). The levered sleeve always goes to zero at L1 before any common is trimmed.
 5. **Invalidation triggers** — 3–5 concrete, checkable *non-price* conditions that
    would flip the verdict (e.g. "MU guides FQ1 GM below prior quarter", "MSFT and
    META both guide capex flat/down", "TrendForce shows DRAM contract prices
