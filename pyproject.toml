@@ -1,0 +1,9 @@
+[project]
+name = "mu-stock-research"
+version = "0.1.0"
+description = "MU (Micron) buy/hold/exit decision-support: technicals + fundamentals + cycle indicators"
+requires-python = ">=3.11"
+dependencies = [
+    "yfinance>=0.2.40",
+    "pandas>=2.0",
+]
