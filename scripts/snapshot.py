@@ -73,6 +73,7 @@ def technicals(px: pd.DataFrame) -> dict:
     out["golden_cross"] = bool(sma50.iloc[-1] > sma200.iloc[-1])
 
     hi_52w = float(c.rolling(min(252, len(c))).max().iloc[-1])
+    out["hi_52w"] = hi_52w
     out["dist_52w_high"] = float(c.iloc[-1] / hi_52w - 1)
 
     std20 = c.rolling(20).std()
@@ -157,7 +158,12 @@ def main() -> None:
           f"SMA200 {fmt(t['sma200'])} ({fmt(t['dist_sma200'], pct=True)} away) | "
           f"golden cross: {t['golden_cross']}")
     print(f"- zscore_20d: {fmt(t['zscore_20d'])} | vol 20d {fmt(t['vol_20d_ann'], pct=True)} ann. "
-          f"| vol 60d {fmt(t['vol_60d_ann'], pct=True)} ann.\n")
+          f"| vol 60d {fmt(t['vol_60d_ann'], pct=True)} ann.")
+    lvl_l2 = 0.65 * t["hi_52w"]
+    print("- exposure-ladder levels (daily close): "
+          f"L1 SMA50 {fmt(t['sma50'])} ({fmt(t['sma50'] / t['price'] - 1, pct=True)}) | "
+          f"L2 −35% from 52w high {fmt(lvl_l2)} ({fmt(lvl_l2 / t['price'] - 1, pct=True)}) | "
+          f"L3 SMA200 {fmt(t['sma200'])} ({fmt(t['sma200'] / t['price'] - 1, pct=True)})\n")
 
     print("## Relative strength")
     for n, label in [(21, "1m"), (63, "3m")]:

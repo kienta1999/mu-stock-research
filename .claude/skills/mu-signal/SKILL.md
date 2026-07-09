@@ -63,8 +63,9 @@ confirm the MU bull case?**
 
 **Technical (from snapshot):** trend (price vs SMA50/SMA200, golden cross), momentum
 (RSI, MACD direction), extension (dist_sma200 > ~+60% = extreme; expect violent
-pullbacks), relative strength vs ^SOX, drawdown from 52w high. A close below SMA50
-with falling MACD in an extended name = trim signal. Below SMA200 = trend broken.
+pullbacks), relative strength vs ^SOX, drawdown from 52w high. Price-level risk rails
+live in the exposure ladder (Step 4) — score the pillar, but let the ladder drive the
+mechanical trim levels.
 
 **Fundamental (from snapshot):** margin trajectory, DIO trajectory, revenue
 acceleration/deceleration, P/B vs band, forward-vs-trailing EPS gap, balance sheet.
@@ -90,11 +91,27 @@ Output, in this order:
 2. **Scorecard table** — pillar | reading | score (bull/neutral/bear) | key evidence.
 3. **Structural-break checklist** — the 6 themes with a ✅ intact / ⚠️ watch / ❌ broken
    status and the dated evidence for each.
-4. **Invalidation triggers** — 3–5 concrete, checkable conditions that would flip the
-   verdict (e.g. "MU guides FQ1 GM below prior quarter", "MSFT and META both guide
-   capex flat/down", "MU closes below $X = SMA50"). Include current SMA50/SMA200
-   dollar levels so the user can set alerts.
-5. **Position note** — one honest paragraph relating the verdict to a ~1/3-of-portfolio
+4. **Exposure ladder** — the mechanical price rails. After a parabolic run SMA200
+   lags far below price, so the ladder uses an intermediate drawdown rung; never
+   leave a >20% gap between adjacent rungs without saying so explicitly. Print this
+   table with live dollar levels and distance-from-price each run:
+
+   | Rung | Trigger (daily close) | Action |
+   |---|---|---|
+   | L0 | above SMA50 | exposure per verdict; leverage only if ADD/LEVER |
+   | L1 | below SMA50 with MACD falling | leverage → **zero**, trim ~20–25% of position |
+   | L2 | below 0.65 × 52w high (−35% from high) | cut to core: ≤ half the original position |
+   | L3 | below SMA200, **or** GM guided down + DRAM prices falling | exit-tier: framework says the downcycle has started (historical norm −50–70% peak-to-trough) |
+
+   Rungs are **one-way down**: after a rung fires, re-add exposure only on a re-close
+   above SMA50 or a fresh ADD/LEVER verdict — whipsaw losses are the insurance
+   premium, not a reason to abandon the ladder. Confirmed structural breaks (Step 2)
+   can jump rungs regardless of price. The snapshot prints all three dollar levels.
+5. **Invalidation triggers** — 3–5 concrete, checkable *non-price* conditions that
+   would flip the verdict (e.g. "MU guides FQ1 GM below prior quarter", "MSFT and
+   META both guide capex flat/down", "TrendForce shows DRAM contract prices
+   flattening"). Price triggers belong in the ladder above, not here.
+6. **Position note** — one honest paragraph relating the verdict to a ~1/3-of-portfolio
    concentrated position with optional leverage. Leverage amplifies a 118%-vol name;
    at extreme extension, leverage stays for traders watching daily, not for a
    set-and-forget holder. This is decision support, not financial advice — say what
@@ -118,3 +135,4 @@ adding leverage is a bet on the print, not on the trend.
    standing git rules — include the session-ID trailer).
 
 First created with: claude --resume 18ec5fee-ebac-4274-bdaa-79d71c2a5fde
+First skill run: claude --resume 51d83cd7-b98a-48cc-993b-606c235bb7bf
