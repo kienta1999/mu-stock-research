@@ -101,3 +101,17 @@ Output, in this order:
 
 Days-to-earnings matters for leverage: within ~2 weeks of an earnings date, flag that
 adding leverage is a bet on the print, not on the trend.
+
+## Step 5 — save the report and diff against the last run
+
+1. Write the full output of Step 4 (verdict, scorecard, checklist, triggers, position
+   note) to `reports/mu-signal-YYYY-MM-DD.md`, prefixed with a header line:
+   `verdict: <VERDICT> | price: <price> | date: <date>`. Also paste the raw
+   `snapshot.py` output at the bottom under a `## Raw snapshot` section.
+2. Before writing, read the most recent prior report in `reports/` (if any) and add a
+   `## Change since last run (<prior date>)` section near the top: did the verdict
+   change, which pillar scores moved, which checklist items changed status, and
+   price/GM/DIO deltas. A verdict *change* is the highest-value output of this whole
+   skill — call it out prominently.
+3. Commit the new report to git (straight to the default branch, per the user's
+   standing git rules — include the session-ID trailer).

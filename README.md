@@ -24,6 +24,10 @@ The skill (`.claude/skills/mu-signal/SKILL.md`) runs three steps:
    prices, China/CXMT, NVDA demand, MU-specific news.
 3. **Verdict** — three-pillar scorecard (technical / fundamental / structural) →
    ADD-LEVER / HOLD / TRIM-DELEVER / EXIT-TIER, plus concrete invalidation triggers.
+4. **Report history** — each run is saved to `reports/mu-signal-YYYY-MM-DD.md`
+   (verdict + scorecard + raw snapshot) with a "change since last run" section
+   diffing verdict, pillar scores, and checklist status against the prior report.
+   Reports are committed to git, so `git log reports/` is the signal history.
 
 Run the snapshot standalone anytime:
 
