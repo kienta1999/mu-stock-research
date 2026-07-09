@@ -48,12 +48,13 @@ confirm the MU bull case?**
 ## Step 3 — score three pillars
 
 **Cycle heuristics (memory-specific — apply before scoring):**
+
 - A **low forward P/E at record gross margins is a late-cycle warning, not a value
   signal.** Memory stocks look cheapest at the top: analyst forward EPS peaks right
   when the cycle rolls. Never count "fwd P/E is only 6" as a bull point by itself.
 - **P/B vs the historical 0.8–3.5 band** and **margin trajectory** are better cycle
   locators than P/E level. GM above the prior ~61% peak means supercycle pricing is
-  in the numbers; what matters then is the *second derivative* — the stock tops when
+  in the numbers; what matters then is the _second derivative_ — the stock tops when
   GM guidance stops rising, typically 1–3 quarters before earnings peak.
 - **Inventory (DIO) rising while revenue growth decelerates** = demand rolling over.
   DIO flat/falling with revenue accelerating = cycle intact.
@@ -77,15 +78,15 @@ early-warning system.
 Output, in this order:
 
 1. **Verdict** — one of:
-   - **ADD / LEVER** — all three pillars positive, no structural breaks, technicals
-     not extremely extended (or extended but just reset via a healthy pullback to SMA50).
-   - **HOLD** — bull case intact but late-cycle markers accumulating (P/B far above
-     band, GM at records) or technicals extended. No new money, no added leverage.
-   - **TRIM / DELEVER** — one structural break confirmed, OR margin/DIO trajectory
-     turning, OR trend break (below SMA50 with momentum falling). Cut leverage to
-     zero first, then reduce the core.
-   - **EXIT-TIER** — two+ structural breaks, or GM guided down + DRAM prices falling.
-     The memory downcycle playbook: peak-to-trough drawdowns of 50–70% are normal.
+    - **ADD / LEVER** — all three pillars positive, no structural breaks, technicals
+      not extremely extended (or extended but just reset via a healthy pullback to SMA50).
+    - **HOLD** — bull case intact but late-cycle markers accumulating (P/B far above
+      band, GM at records) or technicals extended. No new money, no added leverage.
+    - **TRIM / DELEVER** — one structural break confirmed, OR margin/DIO trajectory
+      turning, OR trend break (below SMA50 with momentum falling). Cut leverage to
+      zero first, then reduce the core.
+    - **EXIT-TIER** — two+ structural breaks, or GM guided down + DRAM prices falling.
+      The memory downcycle playbook: peak-to-trough drawdowns of 50–70% are normal.
 2. **Scorecard table** — pillar | reading | score (bull/neutral/bear) | key evidence.
 3. **Structural-break checklist** — the 6 themes with a ✅ intact / ⚠️ watch / ❌ broken
    status and the dated evidence for each.
@@ -111,7 +112,9 @@ adding leverage is a bet on the print, not on the trend.
 2. Before writing, read the most recent prior report in `reports/` (if any) and add a
    `## Change since last run (<prior date>)` section near the top: did the verdict
    change, which pillar scores moved, which checklist items changed status, and
-   price/GM/DIO deltas. A verdict *change* is the highest-value output of this whole
+   price/GM/DIO deltas. A verdict _change_ is the highest-value output of this whole
    skill — call it out prominently.
 3. Commit the new report to git (straight to the default branch, per the user's
    standing git rules — include the session-ID trailer).
+
+First created with: claude --resume 18ec5fee-ebac-4274-bdaa-79d71c2a5fde
