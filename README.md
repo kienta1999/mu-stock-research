@@ -1,4 +1,4 @@
-# mu-stock-research
+# mu-position-monitor
 
 Decision-support tool for a concentrated MU (Micron) position: should we
 add/lever, hold, trim/delever, or exit?
@@ -15,7 +15,7 @@ The skill (`.claude/skills/mu-signal/SKILL.md`) runs three steps:
 
 1. **Quant snapshot** — `uv run python scripts/snapshot.py` pulls live data via
    yfinance: technicals (RSI, MACD, SMA50/200 distances, z-scores — same math as
-   `../ml-stock-forward-return/scripts/features.py`), relative strength vs ^SOX/SPY,
+   `../ranker-21d-sp500/scripts/features.py`), relative strength vs ^SOX/SPY,
    valuation (P/E, fwd P/E, P/B vs historical band), memory-cycle indicators
    (quarterly gross-margin / inventory-days / revenue trajectory), analyst targets,
    and peer multiples (NVDA, WDC, SK Hynix).

@@ -1,5 +1,5 @@
 [project]
-name = "mu-stock-research"
+name = "mu-position-monitor"
 version = "0.1.0"
 description = "MU (Micron) buy/hold/exit decision-support: technicals + fundamentals + cycle indicators"
 requires-python = ">=3.11"

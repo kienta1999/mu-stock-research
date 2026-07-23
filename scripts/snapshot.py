@@ -3,7 +3,7 @@
 
 Prints a markdown report: price/technicals, relative strength, valuation,
 memory-cycle indicators (margin + inventory trajectory), analyst view, and
-peer context. Indicator math mirrors ml-stock-forward-return/scripts/features.py
+peer context. Indicator math mirrors ranker-21d-sp500/scripts/features.py
 (Wilder RSI, MACD(12,26,9), SMA distances, z-scores) so the numbers are
 consistent with the ranker project.
 
